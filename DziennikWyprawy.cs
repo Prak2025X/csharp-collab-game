@@ -52,4 +52,27 @@ class DziennikWyprawy {
             return wynik;
         }
     }
+
+    public void DodajWpis(string? tresc) {
+        if (tresc == null) {
+            return;
+        }
+
+        string oczyszczony = tresc.Trim();
+
+        if (oczyszczony == "") {
+            return;
+        }
+
+        if (LiczbaWpisow < 3) {
+            _wpisy[LiczbaWpisow] = oczyszczony;
+            LiczbaWpisow++;
+        } else {
+            for (int i = 0; i < _wpisy.Length - 1; i++) {
+                _wpisy[i] = _wpisy[i + 1];
+            }
+
+            _wpisy[2] = oczyszczony;
+        }
+    }
 }
