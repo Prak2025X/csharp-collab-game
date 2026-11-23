@@ -1,7 +1,10 @@
 class DziennikWyprawy {
-    private bool[] _odwiedzone = new bool[4];
+    private const int LICZBA_POKOI = 4;
+    private const int MAKS_WPISOW = 3;
 
-    private string[] _wpisy = {"", "", ""};
+    private bool[] _odwiedzone = new bool[LICZBA_POKOI];
+
+    private string[] _wpisy = new string[MAKS_WPISOW];
 
     public int LiczbaWpisow {get; private set;}
 
@@ -74,5 +77,13 @@ class DziennikWyprawy {
 
             _wpisy[2] = oczyszczony;
         }
+    }
+
+    public string PobierzWpis(int indeks) {
+        if (indeks < 0 || indeks >= LiczbaWpisow) {
+            return "";
+        }
+        
+        return _wpisy[indeks];
     }
 }

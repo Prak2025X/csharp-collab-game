@@ -48,6 +48,7 @@ while (true) {
         case "napraw": Akcja("napraw"); break;
         case "wyjdz": Akcja("wyjdz"); break;
         case "odkrycia": PokazOdkrycia(); break;
+        case "dziennik": PokazDziennik(); break;
         default: Console.WriteLine("Nieznane polecenie. Wpisz pomoc."); break;
     }
 }
@@ -70,8 +71,12 @@ void Start() {
 }
 
 void ZakonczTure() {
-    energia = energia - 1;
+    if (energia > 0) {
+        energia--;
+    }
+
     Console.WriteLine("Pozostala energia: " + energia);
+
     if (wygrana) {
         koniec = true;
         Console.WriteLine("WYGRANA! Drzwi otwarte. Weekend uratowany.");
@@ -126,6 +131,7 @@ void Pomoc() {
         Console.WriteLine("koniec to wylaczenie programu, a wyjdz to czynnosc w grze");
         Console.WriteLine("Tylko udany ruch lub udana akcja kosztuje 1 energię");
         Console.WriteLine("Informacje, pusty Enter, nieznana komenda, ściana, duplikat przedmiotu i odrzucona akcja są bezpłatne");
+        Console.WriteLine("dziennik - Pokazuje trzy ostatnie udane czynnosci (0 Energii)");
         Console.WriteLine("\n2. RUCH");
         Console.WriteLine("mapa - Cztery pokoje i jeden znacznik pozycji (0 Energii)");
         Console.WriteLine("lewo, prawo - Ruch o jeden pokój (1 Energia)");
@@ -209,6 +215,11 @@ void Rozejrzyj() {
 }
 
 void Idz(string kierunek) {
+    if (koniec || energia <= 0) {
+        Console.WriteLine("Nie mozesz sie poruszac. Rozgrywka jest zakonczona.");
+        return;
+    }
+
     if (koniec) {
         Console.WriteLine("Koniec gry");
         return;
@@ -236,13 +247,14 @@ void Idz(string kierunek) {
     pokoj = nastepnyPokoj;
     dziennik.Odwiedz(pokoj);
     licznikRuchow = nastepnaLiczbaRuchow;
+    dziennik.DodajWpis("Ruch do pokoju " + pokoj);
 
     Rozejrzyj();
     ZakonczTure();
 }
 
 void Akcja(string co) {
-    if (koniec) {
+    if (koniec || energia <= 0) {
         Console.WriteLine("Gra została już zakończona. Nie można wykonać akcji.");
         return;
     }
@@ -254,6 +266,7 @@ void Akcja(string co) {
         }
 
         karta = true;
+        dziennik.DodajWpis("Zabrano karte");
         licznikAkcji++;
         Console.WriteLine("Zabierasz karte.");
     } else if (co == "bezpiecznik") {
@@ -263,6 +276,7 @@ void Akcja(string co) {
         }
 
         bezpiecznik = true;
+        dziennik.DodajWpis("Zabrano bezpiecznik");
         licznikAkcji++;
         Console.WriteLine("Zabrano bezpiecznik.");
     } else if (co == "napraw") {
@@ -273,6 +287,7 @@ void Akcja(string co) {
 
         bezpiecznik = false;
         zasilanie = true;
+        dziennik.DodajWpis("Naprawiono zasilanie");
         licznikAkcji++;
         Console.WriteLine("Naprawiono zasilanie.");
     } else if (co == "wyjdz") {
@@ -282,6 +297,7 @@ void Akcja(string co) {
         }
 
         wygrana = true;
+        dziennik.DodajWpis("Udane wyjscie");
         koniec = true;
         licznikAkcji++;
         Console.WriteLine("Pomyslnie opuszczono");
@@ -400,4 +416,17 @@ void PokazOdkrycia() {
     Console.WriteLine("\nLegenda:");
     Console.WriteLine("# - Pokoj odkryty");
     Console.WriteLine(". - Pokoj nieodkryty");
+}
+
+void PokazDziennik() {
+    Console.WriteLine("Ostatnie czynnosci: ");
+
+    if (dziennik.LiczbaWpisow == 0) {
+        Console.WriteLine("Historia jest pusta.");
+        return;
+    }
+
+    for (int i = 0; i < dziennik.LiczbaWpisow; i ++) {
+        Console.WriteLine((i + 1) + ". " + dziennik.PobierzWpis(i));
+    }
 }
