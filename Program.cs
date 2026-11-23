@@ -219,11 +219,6 @@ void Idz(string kierunek) {
         Console.WriteLine("Nie mozesz sie poruszac. Rozgrywka jest zakonczona.");
         return;
     }
-
-    if (koniec) {
-        Console.WriteLine("Koniec gry");
-        return;
-    }
     
     int nastepnyPokoj = pokoj;
     int nastepnaLiczbaRuchow = licznikRuchow;

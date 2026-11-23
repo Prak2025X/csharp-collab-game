@@ -67,7 +67,7 @@ class DziennikWyprawy {
             return;
         }
 
-        if (LiczbaWpisow < 3) {
+        if (LiczbaWpisow < MAKS_WPISOW) {
             _wpisy[LiczbaWpisow] = oczyszczony;
             LiczbaWpisow++;
         } else {
@@ -75,7 +75,7 @@ class DziennikWyprawy {
                 _wpisy[i] = _wpisy[i + 1];
             }
 
-            _wpisy[2] = oczyszczony;
+            _wpisy[MAKS_WPISOW - 1] = oczyszczony;
         }
     }
 
