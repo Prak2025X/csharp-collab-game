@@ -1,6 +1,5 @@
 ### PRZEKAZANIE.md
 
-```markdown
 # Przekazanie projektu – Rybak
 
 ## 1. Informacje o projekcie
