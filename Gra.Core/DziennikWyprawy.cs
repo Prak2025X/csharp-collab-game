@@ -1,8 +1,6 @@
-
 namespace Wyprawa.Core;
 
-public class DziennikWyprawy
-{
+public class DziennikWyprawy {
     private const int LICZBA_POKOI = 4;
     private const int MAKS_WPISOW = 3;
 
@@ -11,13 +9,11 @@ public class DziennikWyprawy
 
     public int LiczbaWpisow { get; private set; }
 
-    public DziennikWyprawy()
-    {
+    public DziennikWyprawy() {
         Reset();
     }
 
-    public void Reset()
-    {
+    public void Reset() {
         for (int i = 0; i < _odwiedzone.Length; i++)
             _odwiedzone[i] = false;
 
@@ -29,30 +25,25 @@ public class DziennikWyprawy
         LiczbaWpisow = 0;
     }
 
-    public void Odwiedz(int numer)
-    {
+    public void Odwiedz(int numer) {
         if (numer < 1 || numer > 4)
             return;
 
         _odwiedzone[numer - 1] = true;
     }
 
-    public bool CzyOdwiedzono(int numer)
-    {
+    public bool CzyOdwiedzono(int numer) {
         if (numer < 1 || numer > 4)
             return false;
 
         return _odwiedzone[numer - 1];
     }
 
-    public int LiczbaOdwiedzonych
-    {
-        get
-        {
+    public int LiczbaOdwiedzonych {
+        get {
             int wynik = 0;
 
-            for (int i = 0; i < _odwiedzone.Length; i++)
-            {
+            for (int i = 0; i < _odwiedzone.Length; i++) {
                 if (_odwiedzone[i])
                     wynik++;
             }
@@ -61,20 +52,16 @@ public class DziennikWyprawy
         }
     }
 
-    public void DodajWpis(string? tresc)
-    {
-        if (string.IsNullOrWhiteSpace(tresc))
+    public void DodajWpis(string? tresc) {
+        if (tresc == null || tresc == "")
             return;
 
         string oczyszczony = tresc.Trim();
 
-        if (LiczbaWpisow < MAKS_WPISOW)
-        {
+        if (LiczbaWpisow < MAKS_WPISOW) {
             _wpisy[LiczbaWpisow] = oczyszczony;
             LiczbaWpisow++;
-        }
-        else
-        {
+        } else {
             for (int i = 0; i < _wpisy.Length - 1; i++)
                 _wpisy[i] = _wpisy[i + 1];
 
@@ -82,8 +69,7 @@ public class DziennikWyprawy
         }
     }
 
-    public string PobierzWpis(int indeks)
-    {
+    public string PobierzWpis(int indeks) {
         if (indeks < 0 || indeks >= LiczbaWpisow)
             return "";
 

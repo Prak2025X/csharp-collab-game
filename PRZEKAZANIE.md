@@ -54,7 +54,6 @@ Sprawdzono między innymi:
 
 Sprawdzona sekwencja komend pozwalająca wygrać:
 
-```text
 start
 karta
 prawo

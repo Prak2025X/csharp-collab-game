@@ -1,38 +1,32 @@
-
 using Wyprawa.Core;
 
 Gra gra = new Gra();
 
 StartKomunikat();
 
-while (true)
-{
+while (true) {
     Console.Write("> ");
 
     string? wejscie = Console.ReadLine();
 
-    if (wejscie == null)
-    {
+    if (wejscie == null) {
         Console.WriteLine("Koniec wejscia. Zamykam program.");
         break;
     }
 
     string polecenie = wejscie.Trim().ToLowerInvariant();
 
-    if (polecenie == "koniec")
-    {
+    if (polecenie == "koniec") {
         Console.WriteLine("Do zobaczenia!");
         break;
     }
 
-    if (polecenie == "")
-    {
+    if (polecenie == "") {
         Console.WriteLine("Wpisz polecenie albo pomoc.");
         continue;
     }
 
-    switch (polecenie)
-    {
+    switch (polecenie) {
         case "start":
             gra.Start();
             StartKomunikat();
@@ -87,36 +81,31 @@ while (true)
     }
 }
 
-void StartKomunikat()
-{
+void StartKomunikat() {
     Console.WriteLine("UCIECZKA Z SERWEROWNI: PIATEK, 16:59.");
     Console.WriteLine("Administrator napisal: u mnie dziala. Drzwi twierdza inaczej.");
     Console.WriteLine("Masz " + gra.Energia + " energii. Wpisz pomoc.");
     Opis();
 }
 
-void PokazWynik(WynikOperacji wynik)
-{
+void PokazWynik(WynikOperacji wynik) {
     Console.WriteLine(wynik.Komunikat);
 
     if (wynik.UdaloSie)
         Console.WriteLine("Pokoj: " + gra.Pokoj);
 }
 
-void Mozliwe()
-{
+void Mozliwe() {
     bool cosMozna = false;
 
     Console.WriteLine("Dostepne czynnosci:");
 
-    if (gra.CzyMoznaIsc("lewo"))
-    {
+    if (gra.CzyMoznaIsc("lewo")) {
         Console.WriteLine("- lewo");
         cosMozna = true;
     }
 
-    if (gra.CzyMoznaIsc("prawo"))
-    {
+    if (gra.CzyMoznaIsc("prawo")) {
         Console.WriteLine("- prawo");
         cosMozna = true;
     }
@@ -126,10 +115,8 @@ void Mozliwe()
         "karta", "bezpiecznik", "napraw", "wyjdz"
     };
 
-    foreach (string akcja in akcje)
-    {
-        if (gra.CzyMoznaWykonac(akcja))
-        {
+    foreach (string akcja in akcje) {
+        if (gra.CzyMoznaWykonac(akcja)) {
             Console.WriteLine("- " + akcja);
             cosMozna = true;
         }
@@ -154,8 +141,7 @@ void Status()
 
 void Mapa()
 {
-    for (int i = 1; i <= 4; i++)
-    {
+    for (int i = 1; i <= 4; i++) {
         Console.Write($"{i}. {gra.NazwaPokoju(i)} - ");
 
         Console.Write(gra.CzyOdwiedzono(i) ? "Odkryty" : "Nieodkryty");
@@ -167,12 +153,10 @@ void Mapa()
     }
 }
 
-void Odkrycia()
-{
+void Odkrycia() {
     Console.WriteLine("Odkryte pokoje:");
 
-    for (int i = 1; i <= 4; i++)
-    {
+    for (int i = 1; i <= 4; i++) {
         if (gra.CzyOdwiedzono(i))
             Console.WriteLine(i + ". " + gra.NazwaPokoju(i));
     }
@@ -180,12 +164,10 @@ void Odkrycia()
     Console.WriteLine("Liczba odkrytych pokoi: " + gra.LiczbaOdwiedzonych + "/4");
 }
 
-void Dziennik()
-{
+void Dziennik() {
     Console.WriteLine("Ostatnie czynnosci:");
 
-    if (gra.LiczbaWpisow == 0)
-    {
+    if (gra.LiczbaWpisow == 0) {
         Console.WriteLine("Historia jest pusta.");
         return;
     }
@@ -194,12 +176,10 @@ void Dziennik()
         Console.WriteLine((i + 1) + ". " + gra.PobierzWpis(i));
 }
 
-void Opis()
-{
+void Opis() {
     Console.WriteLine("Jestes w: " + gra.NazwaPokoju(gra.Pokoj));
 
-    switch (gra.Pokoj)
-    {
+    switch (gra.Pokoj) {
         case 1:
             Console.WriteLine(gra.Karta
                 ? "Karty nie ma na biurku"
@@ -227,8 +207,7 @@ void Opis()
     }
 }
 
-void Pomoc()
-{
+void Pomoc() {
     Console.WriteLine("POLECENIA:");
     Console.WriteLine("start - nowa gra");
     Console.WriteLine("status - stan gry");
