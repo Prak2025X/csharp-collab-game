@@ -49,8 +49,11 @@ while (true) {
             break;
 
         case "karta":
+
         case "bezpiecznik":
+
         case "napraw":
+
         case "wyjdz":
             PokazWynik(gra.Akcja(polecenie));
             break;
@@ -84,15 +87,16 @@ while (true) {
 void StartKomunikat() {
     Console.WriteLine("UCIECZKA Z SERWEROWNI: PIATEK, 16:59.");
     Console.WriteLine("Administrator napisal: u mnie dziala. Drzwi twierdza inaczej.");
-    Console.WriteLine("Masz " + gra.Energia + " energii. Wpisz pomoc.");
+    Console.WriteLine($"Masz {gra.Energia} energii. Wpisz pomoc.");
     Opis();
 }
 
 void PokazWynik(WynikOperacji wynik) {
     Console.WriteLine(wynik.Komunikat);
 
-    if (wynik.UdaloSie)
-        Console.WriteLine("Pokoj: " + gra.Pokoj);
+    if (wynik.UdaloSie) {
+        Console.WriteLine($"Pokoj: {gra.Pokoj}");
+    }
 }
 
 void Mozliwe() {
@@ -110,44 +114,43 @@ void Mozliwe() {
         cosMozna = true;
     }
 
-    string[] akcje =
-    {
+    string[] akcje = {
         "karta", "bezpiecznik", "napraw", "wyjdz"
     };
 
     foreach (string akcja in akcje) {
         if (gra.CzyMoznaWykonac(akcja)) {
-            Console.WriteLine("- " + akcja);
+            Console.WriteLine($"- {akcja}");
             cosMozna = true;
         }
     }
 
-    if (!cosMozna)
+    if (!cosMozna) {
         Console.WriteLine("Brak dostepnych czynnosci.");
+    }
 }
 
-void Status()
-{
-    Console.WriteLine("Pokoj: " + gra.Pokoj);
-    Console.WriteLine("Nazwa: " + gra.NazwaPokoju(gra.Pokoj));
-    Console.WriteLine("Energia: " + gra.Energia + "/" + gra.EnergiaPoczatkowa);
-    Console.WriteLine("Odkryte pokoje: " + gra.LiczbaOdwiedzonych + "/4");
-    Console.WriteLine("Karta: " + gra.Karta);
-    Console.WriteLine("Bezpiecznik: " + gra.Bezpiecznik);
-    Console.WriteLine("Zasilanie: " + gra.Zasilanie);
-    Console.WriteLine("Koniec: " + gra.Koniec);
-    Console.WriteLine("Wygrana: " + gra.Wygrana);
+void Status() {
+    Console.WriteLine($"Pokoj: {gra.Pokoj}");
+    Console.WriteLine($"Nazwa: {gra.NazwaPokoju(gra.Pokoj)}");
+    Console.WriteLine($"Energia: {gra.Energia}/{gra.EnergiaPoczatkowa}");
+    Console.WriteLine($"Odkryte pokoje: {gra.LiczbaOdwiedzonych}/4");
+    Console.WriteLine($"Karta: {gra.Karta}");
+    Console.WriteLine($"Bezpiecznik: {gra.Bezpiecznik}");
+    Console.WriteLine($"Zasilanie: {gra.Zasilanie}");
+    Console.WriteLine($"Koniec: {gra.Koniec}");
+    Console.WriteLine($"Wygrana: {gra.Wygrana}");
 }
 
-void Mapa()
-{
+void Mapa() {
     for (int i = 1; i <= 4; i++) {
         Console.Write($"{i}. {gra.NazwaPokoju(i)} - ");
 
         Console.Write(gra.CzyOdwiedzono(i) ? "Odkryty" : "Nieodkryty");
 
-        if (i == gra.Pokoj)
+        if (i == gra.Pokoj) {
             Console.Write(" <-- jestes tutaj");
+        }
 
         Console.WriteLine();
     }
@@ -157,11 +160,12 @@ void Odkrycia() {
     Console.WriteLine("Odkryte pokoje:");
 
     for (int i = 1; i <= 4; i++) {
-        if (gra.CzyOdwiedzono(i))
-            Console.WriteLine(i + ". " + gra.NazwaPokoju(i));
+        if (gra.CzyOdwiedzono(i)) {
+            Console.WriteLine($"{i}. {gra.NazwaPokoju(i)}");
+        }
     }
 
-    Console.WriteLine("Liczba odkrytych pokoi: " + gra.LiczbaOdwiedzonych + "/4");
+    Console.WriteLine($"Liczba odkrytych pokoi: {gra.LiczbaOdwiedzonych}/4");
 }
 
 void Dziennik() {
@@ -172,37 +176,30 @@ void Dziennik() {
         return;
     }
 
-    for (int i = 0; i < gra.LiczbaWpisow; i++)
-        Console.WriteLine((i + 1) + ". " + gra.PobierzWpis(i));
+    for (int i = 0; i < gra.LiczbaWpisow; i++) {
+        Console.WriteLine($"{i + 1}. {gra.PobierzWpis(i)}");
+    }
 }
 
 void Opis() {
-    Console.WriteLine("Jestes w: " + gra.NazwaPokoju(gra.Pokoj));
+    Console.WriteLine($"Jestes w: {gra.NazwaPokoju(gra.Pokoj)}");
 
     switch (gra.Pokoj) {
         case 1:
-            Console.WriteLine(gra.Karta
-                ? "Karty nie ma na biurku"
-                : "Karta jest na biurku");
+            Console.WriteLine(gra.Karta ? "Karty nie ma na biurku" : "Karta jest na biurku");
             break;
 
         case 2:
-            Console.WriteLine(gra.Bezpiecznik || gra.Zasilanie
-                ? "Bezpiecznika nie ma na polce"
-                : "Bezpiecznik jest na polce");
+            Console.WriteLine(gra.Bezpiecznik || gra.Zasilanie ? "Bezpiecznika nie ma na polce" : "Bezpiecznik jest na polce");
             break;
 
         case 3:
-            Console.WriteLine(gra.Zasilanie
-                ? "Zasilanie jest wlaczone"
-                : "Zasilanie jest wylaczone");
+            Console.WriteLine(gra.Zasilanie ? "Zasilanie jest wlaczone" : "Zasilanie jest wylaczone");
             break;
 
         case 4:
             Console.WriteLine(gra.Karta ? "Masz karte" : "Nie masz karty");
-            Console.WriteLine(gra.Zasilanie
-                ? "Zasilanie jest wlaczone"
-                : "Zasilanie jest wylaczone");
+            Console.WriteLine(gra.Zasilanie ? "Zasilanie jest wlaczone" : "Zasilanie jest wylaczone");
             break;
     }
 }

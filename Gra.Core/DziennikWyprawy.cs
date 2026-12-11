@@ -14,27 +14,31 @@ public class DziennikWyprawy {
     }
 
     public void Reset() {
-        for (int i = 0; i < _odwiedzone.Length; i++)
+        for (int i = 0; i < _odwiedzone.Length; i++) {
             _odwiedzone[i] = false;
+        }
 
         _odwiedzone[0] = true;
 
-        for (int i = 0; i < _wpisy.Length; i++)
+        for (int i = 0; i < _wpisy.Length; i++) {
             _wpisy[i] = "";
+        }
 
         LiczbaWpisow = 0;
     }
 
     public void Odwiedz(int numer) {
-        if (numer < 1 || numer > 4)
+        if (numer < 1 || numer > 4) {
             return;
+        }
 
         _odwiedzone[numer - 1] = true;
     }
 
     public bool CzyOdwiedzono(int numer) {
-        if (numer < 1 || numer > 4)
+        if (numer < 1 || numer > 4) {
             return false;
+        }
 
         return _odwiedzone[numer - 1];
     }
@@ -44,8 +48,9 @@ public class DziennikWyprawy {
             int wynik = 0;
 
             for (int i = 0; i < _odwiedzone.Length; i++) {
-                if (_odwiedzone[i])
+                if (_odwiedzone[i]) {
                     wynik++;
+                }
             }
 
             return wynik;
@@ -53,8 +58,9 @@ public class DziennikWyprawy {
     }
 
     public void DodajWpis(string? tresc) {
-        if (tresc == null || tresc == "")
+        if (tresc == null || tresc == "") {
             return;
+        }
 
         string oczyszczony = tresc.Trim();
 
@@ -62,16 +68,18 @@ public class DziennikWyprawy {
             _wpisy[LiczbaWpisow] = oczyszczony;
             LiczbaWpisow++;
         } else {
-            for (int i = 0; i < _wpisy.Length - 1; i++)
+            for (int i = 0; i < _wpisy.Length - 1; i++) {
                 _wpisy[i] = _wpisy[i + 1];
+            }
 
             _wpisy[MAKS_WPISOW - 1] = oczyszczony;
         }
     }
 
     public string PobierzWpis(int indeks) {
-        if (indeks < 0 || indeks >= LiczbaWpisow)
+        if (indeks < 0 || indeks >= LiczbaWpisow) {
             return "";
+        }
 
         return _wpisy[indeks];
     }

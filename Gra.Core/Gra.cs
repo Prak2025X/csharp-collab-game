@@ -47,48 +47,56 @@ public class Gra {
     }
 
     private void ZakonczTure() {
-        if (Energia > 0)
+        if (Energia > 0) {
             Energia--;
+        }
 
-        if (Wygrana)
+        if (Wygrana) {
             Koniec = true;
-        else if (Energia <= 0)
+        } else if (Energia <= 0) {
             Koniec = true;
+        }
     }
 
     public bool CzyMoznaIsc(string? kierunek) {
-        if (Koniec || Energia <= 0)
+        if (Koniec || Energia <= 0) {
             return false;
+        }
 
-        if (kierunek == "prawo")
+        if (kierunek == "prawo") {
             return Pokoj < 4;
+        }
 
-        if (kierunek == "lewo")
+        if (kierunek == "lewo") {
             return Pokoj > 1;
+        }
 
         return false;
     }
 
     public WynikOperacji Idz(string? kierunek) {
-        if (!CzyMoznaIsc(kierunek))
+        if (!CzyMoznaIsc(kierunek)) {
             return new WynikOperacji(false, "Nie mozna przejsc w tym kierunku.");
+        }
 
-        if (kierunek == "prawo")
+        if (kierunek == "prawo") {
             Pokoj++;
-        else
+        } else {
             Pokoj--;
+        }
 
         _dziennik.Odwiedz(Pokoj);
-        _dziennik.DodajWpis("Ruch do pokoju " + Pokoj);
+        _dziennik.DodajWpis($"Ruch do pokoju {Pokoj}");
 
         ZakonczTure();
 
-        return new WynikOperacji(true, "Przeszedles do pokoju " + Pokoj + ". Pozostala energia: " + Energia);
+        return new WynikOperacji(true, $"Przeszedles do pokoju {Pokoj}. Pozostala energia: {Energia}");
     }
 
     public bool CzyMoznaWykonac(string? co) {
-        if (Koniec || Energia <= 0)
+        if (Koniec || Energia <= 0) {
             return false;
+        }
 
         switch (co) {
             case "karta":
@@ -109,8 +117,9 @@ public class Gra {
     }
 
     public WynikOperacji Akcja(string? co) {
-        if (!CzyMoznaWykonac(co))
+        if (!CzyMoznaWykonac(co)) {
             return new WynikOperacji(false, "Nie mozna wykonac tej akcji.");
+        }
 
         string komunikat;
 
@@ -146,8 +155,7 @@ public class Gra {
 
         ZakonczTure();
 
-        return new WynikOperacji(true,
-            komunikat + " Pozostala energia: " + Energia);
+        return new WynikOperacji(true, $"{komunikat} Pozostala energia: {Energia}");
     }
 
     public bool CzyOdwiedzono(int numer) {
@@ -159,8 +167,9 @@ public class Gra {
     }
 
     public string NazwaPokoju(int numer) {
-        if (numer < 1 || numer > 4)
+        if (numer < 1 || numer > 4) {
             return "Nieznany pokoj";
+        }
 
         return _nazwyPokoi[numer - 1];
     }
